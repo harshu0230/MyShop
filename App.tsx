@@ -89,7 +89,7 @@ function App() {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.logo}>MyShop</Text>
+        <Text style={styles.logo}>MyShop Feature and Main Version</Text>
 
         <TouchableOpacity onPress={() => setShowCart(!showCart)}>
           <Text style={styles.cartIcon}>
