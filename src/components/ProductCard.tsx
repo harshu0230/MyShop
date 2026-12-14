@@ -59,10 +59,11 @@ const ProductCard = ({
 const styles = StyleSheet.create({
   card: {
     backgroundColor: '#fff',
-    width: '48%',
+    width: '100%',
     padding: 10,
     borderRadius: 12,
     marginBottom: 15,
+    elevation: 2,
   },
   image: {
     width: '100%',
@@ -79,6 +80,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: 'bold',
     marginTop: 10,
+    color: '#222',
   },
   price: {
     color: '#2874F0',

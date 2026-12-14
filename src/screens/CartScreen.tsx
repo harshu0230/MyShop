@@ -1,13 +1,28 @@
 
 import React from 'react';
-import {View, Text, StyleSheet, ScrollView, Image, TouchableOpacity} from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  Image,
+  TouchableOpacity,
+} from 'react-native';
 import Header from '../components/Header';
 import {useCart} from '../context/CartContext';
 
 const CartScreen = () => {
-  const {cart, removeFromCart} = useCart();
+  const {
+    cart,
+    removeFromCart,
+    increaseQuantity,
+    decreaseQuantity,
+  } = useCart();
 
-  const totalPrice = cart.reduce((total, item) => total + item.price, 0);
+  const totalPrice = cart.reduce(
+    (total, item) => total + item.price * item.quantity,
+    0,
+  );
 
   return (
     <View style={styles.container}>
@@ -23,7 +38,30 @@ const CartScreen = () => {
 
               <View style={styles.details}>
                 <Text style={styles.name}>{item.name}</Text>
+
                 <Text style={styles.price}>₹{item.price}</Text>
+
+                <View style={styles.quantityContainer}>
+                  <TouchableOpacity
+                    style={styles.quantityButton}
+                    onPress={() => decreaseQuantity(item.id)}>
+                    <Text style={styles.quantityText}>−</Text>
+                  </TouchableOpacity>
+
+                  <Text style={styles.quantity}>
+                    {item.quantity}
+                  </Text>
+
+                  <TouchableOpacity
+                    style={styles.quantityButton}
+                    onPress={() => increaseQuantity(item.id)}>
+                    <Text style={styles.quantityText}>+</Text>
+                  </TouchableOpacity>
+                </View>
+
+                <Text style={styles.subtotal}>
+                  Subtotal: ₹{item.price * item.quantity}
+                </Text>
 
                 <TouchableOpacity
                   style={styles.removeButton}
@@ -80,6 +118,36 @@ const styles = StyleSheet.create({
     marginVertical: 5,
     color: '#2874F0',
   },
+  quantityContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginVertical: 8,
+  },
+  quantityButton: {
+    backgroundColor: '#2874F0',
+    width: 32,
+    height: 32,
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  quantityText: {
+    color: '#fff',
+    fontSize: 22,
+    fontWeight: 'bold',
+  },
+  quantity: {
+    fontSize: 17,
+    fontWeight: 'bold',
+    marginHorizontal: 15,
+    color: '#222',
+  },
+  subtotal: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: '#333',
+    marginBottom: 8,
+  },
   removeButton: {
     backgroundColor: 'red',
     padding: 7,
@@ -95,9 +163,9 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     textAlign: 'right',
     marginTop: 20,
+    marginBottom: 20,
     color: '#222',
   },
 });
 
 export default CartScreen;
-
